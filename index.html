@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdStudio Admin</title><meta name="description" content="Private license manager for the AdStudio video editor. Unlock with a password, add clients, create license keys, renew access and track who is active, expiring or expired.">
+<style>
+:root{--bg:#07080d;--bg2:#0e1016;--card:#15171f;--card2:#1b1e28;--line:#2a2d39;--ink:#f3f4f7;--dim:#a7abba;--gold:#ffc24b;--gold2:#ffb021;--red:#ff8f80;--green:#73e0a0;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);overflow-x:hidden}
+/* animated aurora background */
+body::before{content:"";position:fixed;inset:-20% -20% auto -20%;height:140%;z-index:-1;pointer-events:none;
+ background:radial-gradient(1200px 600px at 82% -10%,#241733 0,transparent 60%),radial-gradient(900px 520px at -10% 0,#0f1a24 0,transparent 55%),radial-gradient(800px 500px at 50% 120%,#1a1206 0,transparent 60%);
+ animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-2%,1.5%,0) scale(1.06)}100%{transform:translate3d(2%,-1%,0) scale(1.03)}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{position:relative;overflow:hidden;min-height:44px;border:1px solid var(--line);background:linear-gradient(#232733,#1c1f29);border-radius:11px;padding:9px 16px;font-weight:600;cursor:pointer;transition:transform .12s,box-shadow .18s,border-color .18s,background .18s,filter .18s}
+button:hover{border-color:#4a4f63;background:linear-gradient(#272b38,#1f232e)}
+button:active{transform:translateY(1px) scale(.99)}
+.go{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent;color:#1a1304;box-shadow:0 6px 18px -8px var(--gold2)}
+.go:hover{filter:brightness(1.06);box-shadow:0 9px 22px -8px var(--gold2)}
+/* shine sweep on gold buttons */
+.go::after{content:"";position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .55s ease}
+.go:hover::after{left:140%}
+.bad{color:var(--red)}.bad:hover{border-color:var(--red)}
+input,select,textarea{width:100%;min-height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;transition:border-color .16s,box-shadow .16s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,194,75,.14)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;margin:14px 0 5px}label small{font-weight:400;color:var(--dim)}
+h1,h2{margin:0;line-height:1.2}h1{font-weight:800;letter-spacing:-.02em}
+h1 b{background:linear-gradient(135deg,var(--gold),#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:6px 0;color:var(--dim)}
+/* brand mark */
+.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1304;font-weight:900;font-size:22px;flex:none;box-shadow:0 8px 20px -8px var(--gold2);letter-spacing:-.04em}
+.logo.sm{width:34px;height:34px;border-radius:10px;font-size:19px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{width:min(420px,100%);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:32px 30px;box-shadow:var(--shadow),0 0 0 1px rgba(255,194,75,.04);animation:pop .5s cubic-bezier(.2,.8,.25,1)}
+#login .lhead{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+#login h1{font-size:27px}#login button{width:100%;margin-top:16px}#lsay{min-height:22px}
+#app{max-width:1080px;margin:0 auto;padding:22px 18px 72px;animation:fade .45s ease}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-22px -18px 18px;padding:15px 18px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .logo{margin-right:2px}
+header h1{flex:1;font-size:23px;min-width:160px}
+header .ghost{background:transparent;border-color:transparent;color:var(--dim)}
+header .ghost:hover{background:var(--card);color:var(--ink);border-color:var(--line)}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#tabs button{border-radius:999px;padding:7px 15px;font-weight:600;min-height:38px;background:var(--card);color:var(--dim)}
+#tabs button b{margin-left:5px;opacity:.85}
+#tabs [aria-pressed=true]{border-color:transparent;color:#1a1304;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+#list{display:grid;gap:12px;margin-top:16px}
+.c{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:1.3fr 1fr 330px;gap:8px 18px;align-items:center;box-shadow:var(--shadow);transition:transform .16s,border-color .16s,box-shadow .16s;animation:rise .4s cubic-bezier(.2,.8,.25,1) both}
+.c:hover{transform:translateY(-3px);border-color:#3a3f52;box-shadow:0 18px 38px -16px rgba(0,0,0,.75)}
+.c h2{font-size:18px;overflow-wrap:anywhere}.c p{font-size:14px;margin:2px 0;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.st{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:color-mix(in srgb,currentColor 12%,transparent)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
+.st.active::before,.st.soon::before{animation:pulse 2s ease-in-out infinite}
+.active,.lifetime{color:var(--green)}.soon,.waiting{color:var(--gold)}.expired{color:var(--red)}
+.empty{padding:52px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) 50%,transparent);animation:fade .4s ease}
+dialog{width:min(520px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 24px 60px -20px #000}
+dialog[open]{animation:pop .26s cubic-bezier(.2,.8,.25,1)}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.row>*{flex:1}.err{color:var(--red);min-height:24px}
+#key{height:104px;font:14px Consolas,monospace;resize:vertical}
+#hist{padding-left:18px;color:var(--dim);font-size:14px;margin:6px 0 0}#hist li{margin:3px 0}
+code{font:600 15px Consolas,monospace;color:var(--ink)}
+.vidlink{display:flex;align-items:center;gap:10px;margin-top:8px;padding:14px 16px;border-radius:12px;text-decoration:none;color:#1a1304;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 8px 20px -10px var(--gold2)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:linear-gradient(135deg,#fff,#eef0f5);color:#111;padding:11px 20px;border-radius:12px;font-weight:700;width:max-content;max-width:calc(100% - 24px);box-shadow:0 12px 30px -8px #000a;animation:toast .3s cubic-bezier(.2,.8,.25,1);z-index:50}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,currentColor 6%,transparent)}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
+@media(max-width:720px){.c{grid-template-columns:1fr}.acts{justify-content:stretch}.acts button{flex:1 1 auto;padding:10px}header button{flex:1}header h1{flex-basis:100%;order:3}header{position:static;margin:-22px -18px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}body::before{animation:none!important}}
+</style></head><body>
+<div id="login"><form><div class="lhead"><span class="logo">A</span><h1>AdStudio <b>Admin</b></h1></div><p id="lsay">Opening…</p>
+<div id="setup" hidden><label for="kfile">signing.key <small>(on your PC: adstudio-sale, the private folder)</small></label><input id="kfile" type="file"></div>
+<div id="pwbox" hidden><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><div id="again" hidden><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password"></div><button class="go" id="lgo">Open</button><button type="button" id="forgot" hidden>Forgot password</button></div><p class="err" id="lerr" role="alert"></p></form></div>
+<div id="app" hidden><header><span class="logo sm">A</span><h1>AdStudio <b>Admin</b></h1><button class="ghost" id="backup">Backup</button><button class="ghost" id="restore">Restore</button><button id="list2">Copy list</button><button id="help">Install guide</button><button id="out">Lock</button><button class="go" id="add">New client</button></header>
+<input id="rfile" type="file" accept="application/json,.json" hidden>
+<div id="tabs"></div><input id="q" type="search" placeholder="Search by name, contact or PC code" aria-label="Search"><div id="list"></div></div>
+<dialog id="edit"><form><h2 id="etitle"></h2><label for="name">Client name</label><input id="name" maxlength="60" required>
+<label for="contact">Contact <small>(Messenger, email or number)</small></label><input id="contact" maxlength="120">
+<label for="pc">PC code <small>(leave blank if none yet)</small></label><input id="pc" maxlength="40" placeholder="ABCD-EFGH-2345" autocomplete="off" spellcheck="false">
+<div id="planbox"><label for="plan">Access length</label><select id="plan"></select><input id="custom" inputmode="numeric" placeholder="How many days?" aria-label="How many days" hidden style="margin-top:8px"></div>
+<label for="paid">Payment</label><input id="paid" maxlength="40" placeholder="e.g. 999 GCash"><label for="note">Note</label><input id="note" maxlength="300"><p class="err" id="eerr" role="alert"></p><div class="row"><button type="button" data-x>Close</button><button class="go" id="ego"></button></div></form></dialog>
+<dialog id="view"><h2 id="vname"></h2><p id="vinfo"></p><label for="key">License key</label><textarea id="key" readonly></textarea><div class="row"><button id="ckey">Copy key</button><button class="go" id="cmsg">Copy client message</button></div>
+<label>History</label><ul id="hist"></ul><p class="err" id="verr" role="alert"></p><div class="row"><button id="vedit">Edit</button><button class="bad" id="vdel">Delete</button><button data-x>Close</button></div></dialog>
+<dialog id="guide"><h2>How clients install AdStudio</h2>
+<a class="vidlink" href="https://drive.google.com/drive/folders/1QejuxNe5akBDf86qsNX9Jg5oQ7MmZC03" target="_blank" rel="noopener">▶ &nbsp;Panoorin ang install tutorial (Google Drive)</a>
+<ol style="padding-left:20px;margin:16px 0;color:var(--dim);line-height:1.7">
+<li>Send the client the installer and this tutorial video.</li>
+<li>They double-click <b>AdStudio-Setup.exe</b> and click Install. On the blue “Windows protected your PC” box: More info → Run anyway.</li>
+<li>They open AdStudio and copy their <b>PC code</b>, then send it to you.</li>
+<li>In <b>New client</b> here, enter the PC code and access length to create a license key.</li>
+<li>Click <b>Copy client message</b> and send the key. They paste it into AdStudio and click Activate.</li>
+</ol>
+<div style="border-top:1px solid var(--line);margin:20px 0 0"></div>
+<h2 style="font-size:19px;margin-top:18px">How it works</h2>
+<p style="margin-top:6px">What the client experiences, from installing to editing by chat.</p>
+<ol style="padding-left:20px;margin:14px 0 4px;color:var(--dim);line-height:1.7">
+<li><b style="color:var(--ink)">Install.</b> They run <b>AdStudio-Setup.exe</b> and click Install.</li>
+<li><b style="color:var(--ink)">A desktop icon appears.</b> An <b>AdStudio</b> shortcut is added to their desktop.</li>
+<li><b style="color:var(--ink)">They open it.</b> AdStudio starts and opens its editor in their browser by itself (at <code>127.0.0.1</code> &mdash; it runs on their own PC, so their videos are never uploaded).</li>
+<li><b style="color:var(--ink)">They activate.</b> They paste the license key you send and click <b>Activate</b>. The key is one&#8209;time and locked to that PC.</li>
+<li><b style="color:var(--ink)">They connect their own Claude.</b> They double&#8209;click <b>Connect my Claude</b> in the AdStudio folder, then reopen Claude Desktop. This links AdStudio to <em>their own</em> Claude subscription through a local connector (MCP) &mdash; no extra key, and nothing leaves their computer.</li>
+<li><b style="color:var(--ink)">They tell Claude the edits.</b> In Claude they just chat, e.g. <em>&ldquo;Edit my open AdStudio video: cut the dead air, add captions and a hook title.&rdquo;</em> Claude reads the timeline and makes the edits live in the editor.</li>
+</ol>
+<p style="background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);border-radius:12px;padding:11px 13px;margin-top:14px;color:var(--dim)"><b style="color:var(--gold)">No Claude subscription?</b> AdStudio also includes a built&#8209;in AI editor (Ollama) that runs fully offline and free on their own PC, as a fallback &mdash; so they can start editing right after activating.</p>
+<p style="border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:10px;color:var(--dim)"><b style="color:var(--ink)">More than chat edits.</b> AdStudio is built for real&#8209;footage and motion&#8209;text ads made by chat. Other looks &mdash; 2D animation, 3D product scenes, AI&#8209;generated scenes, live action &mdash; aren&rsquo;t native, but any style from a scriptable tool or repo can be rendered elsewhere and imported into AdStudio to assemble, caption and export. Claude can even command that tool directly once it&rsquo;s connected the same way (MCP).</p>
+<div class="row"><button class="go" id="gcopy">Copy install message</button><button data-x>Close</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const DRIVE="https://drive.google.com/drive/folders/1QejuxNe5akBDf86qsNX9Jg5oQ7MmZC03";
+const INSTALLMSG="Hi! Here is how to set up AdStudio:\n\n1) Download the installer here: "+DRIVE+"\n2) Double-click AdStudio-Setup.exe and click Install. If you see a blue \"Windows protected your PC\" box, click More info, then Run anyway.\n3) Open AdStudio, copy your PC code, and send it to me.\n4) I will send you a license key. Paste it into AdStudio and click Activate. Done!\n\nThe tutorial video and a step-by-step guide are in the same folder.";
+const LABEL={active:"Active",soon:"Expiring soon",expired:"Expired",lifetime:"Lifetime",waiting:"Waiting for PC code"};
+let all=[],tab="",cur=null,mode="",sure=0;
+const day=d=>new Date(d*864e5).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const find=id=>all.find(c=>c.id===id);
+function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,3500)}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){const a=el("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";(document.querySelector("dialog[open]")||document.body).append(a);a.select();const did=document.execCommand("copy");a.remove();toast(did?ok:"Couldn't copy. Please select and copy it manually.")}}
+
+// ---- License keys: the same Ed25519 signature that keys.py makes and the app checks ----
+const PUBLIC="52fdaa61251faf79f1c325a0ea5cd25398b80e20a1359b918173e844b996a3cb",P=2n**255n-19n,ORD=2n**252n+27742317777372353535851937790883648493n,mod=(a,m=P)=>(a%m+m)%m;
+const pw=(b,e)=>{let r=1n;for(b=mod(b);e;e>>=1n,b=b*b%P)if(e&1n)r=r*b%P;return r},DD=mod(-121665n*pw(121666n,P-2n)),GY=4n*pw(5n,P-2n)%P;
+const GX=(()=>{const x2=mod((GY*GY-1n)*pw(DD*GY*GY+1n,P-2n));let x=pw(x2,(P+3n)/8n);if(mod(x*x-x2))x=x*pw(2n,(P-1n)/4n)%P;return x&1n?P-x:x})(),G=[GX,GY,1n,GX*GY%P];
+const plus=(a,b)=>{const A=mod((a[1]-a[0])*(b[1]-b[0])),B=mod((a[1]+a[0])*(b[1]+b[0])),C=mod(2n*a[3]*b[3]%P*DD),D=mod(2n*a[2]*b[2]),E=B-A,F=D-C,g=D+C,H=B+A;return[mod(E*F),mod(g*H),mod(F*g),mod(E*H)]};
+const times=(n,p)=>{let q=[0n,1n,1n,0n];for(;n;n>>=1n,p=plus(p,p))if(n&1n)q=plus(q,p);return q};
+const num=b=>{let n=0n;for(let i=b.length;i--;)n=n<<8n|BigInt(b[i]);return n},bytes=n=>Uint8Array.from({length:32},()=>{const v=Number(n&255n);n>>=8n;return v}),join=(...a)=>Uint8Array.from(a.flatMap(x=>[...x]));
+const pack=p=>{const z=pw(p[2],P-2n);return bytes(p[1]*z%P|(p[0]*z%P&1n)<<255n)},sha=async b=>new Uint8Array(await crypto.subtle.digest("SHA-512",b)),hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),unhex=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
+const secret=async s=>{const h=await sha(s);return[num(h.slice(0,32))&(1n<<254n)-8n|1n<<254n,h.slice(32)]},publicOf=async s=>pack(times((await secret(s))[0],G));
+async function sign(s,m){const[a,pre]=await secret(s),A=pack(times(a,G)),r=mod(num(await sha(join(pre,m))),ORD),R=pack(times(r,G)),k=mod(num(await sha(join(R,A,m))),ORD);return join(R,bytes(mod(r+k*a,ORD)))}
+const b64=b=>btoa(String.fromCharCode(...b)),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),today=()=>Math.floor(Date.now()/864e5);
+async function makeKey(s,name,pc,days){const d={n:name.trim().slice(0,60),p:pc,d:today()};if(days)d.x=d.d+days;const m=new TextEncoder().encode(JSON.stringify(d));return"ADSTUDIO."+b64(join(await sign(s,m),m)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function cleanCode(s){const c=s.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/0/g,"O").replace(/1/g,"I");if(!/^[A-Z2-7]{12}$/.test(c))throw Error("Invalid PC code. It must be 12 letters or numbers, like ABCD-EFGH-2345.");return c.replace(/(.{4})(.{4})(.{4})/,"$1-$2-$3")}
+// ---- The signing key is saved only after it is encrypted with the password ----
+const wrap=async(pass,salt)=>crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt,iterations:600000},await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+async function lockUp(s,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));return{salt:b64(salt),iv:b64(iv),box:b64(new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await wrap(pass,salt),s)))}}
+async function openUp(d,pass){try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(d.iv)},await wrap(pass,unb64(d.salt)),unb64(d.box)))}catch(e){throw Error("Incorrect password.")}}
+// ---- Saving. localStorage on this device (private). Use Backup to move between devices. ----
+let db,me,box=null,seed=null,ready=false,idle;
+const row=id=>db.doc(`data/users/${me}/lists/clients/${id}`),box_=()=>db.doc(`data/users/${me}/signer`);
+const why=e=>e&&e.code?({quota_exceeded:"Storage is full.",resource_exhausted:"Too fast. Try again in a few seconds.",revoked:"Access was lost. Close and reopen the page."})[e.code]||"Could not save. Try again.":e.message;
+function shape(id,d){const left=d.expires==null?null:d.expires-today();return{contact:"",pc:"",plan:0,paid:"",note:"",key:"",history:[],...d,id,left,status:!d.key?"waiting":left===null?"lifetime":left<=0?"expired":left<=7?"soon":"active"}}
+const KEEP=["name","contact","pc","plan","paid","note","key","issued","expires","created","history"],plain=c=>Object.fromEntries(KEEP.map(k=>[k,c[k]===undefined?null:c[k]]));
+const num0=v=>{v=String(v).trim();if(!/^\d+$/.test(v)||+v>3660)throw Error("Enter a number of days only, up to 3660. 0 = lifetime.");return+v},note=(c,t)=>c.history=[{at:Math.floor(Date.now()/1e3),what:t},...c.history].slice(0,20);
+async function issue(c,plan,renew){if(!c.pc)throw Error("Enter the client\u2019s PC code first.");if(!seed)throw Error("Locked. Enter your password again.");const left=renew?Math.max(0,(c.expires||0)-today()):0,total=plan&&plan+left;c.key=await makeKey(seed,c.name,c.pc,total);c.plan=plan;c.issued=today();c.expires=total?today()+total:null;note(c,(renew?"Renew: ":"New key: ")+(plan?plan+" days":"lifetime"))}
+async function saveClient(b){const name=b.name.replace(/\s+/g," ").trim().slice(0,60);if(!name)throw Error("Enter the client\u2019s name.");const pc=b.pc.trim()?cleanCode(b.pc):"";if(pc&&all.some(c=>c.pc===pc&&c.id!==b.id))throw Error("This PC code is already in the list. Renew the existing client instead.");
+ const old=b.id&&find(b.id);if(b.id&&!old)throw Error("This client no longer exists.");const c=old?plain(old):{plan:num0(b.plan),key:"",issued:null,expires:null,created:Math.floor(Date.now()/1e3),history:[]};if(old&&old.key&&!pc)throw Error("The client already has a key, so the PC code can\u2019t be removed.");
+ const moved=pc&&(!old||pc!==old.pc);Object.assign(c,{name,contact:b.contact.trim(),pc,paid:b.paid.trim(),note:b.note.trim()});if(!old)note(c,"Added");
+ if(moved){const plan=c.plan,left=c.expires==null?null:c.expires-today();if(c.key&&left!==null){if(left<=0)throw Error("The client has expired. Renew before changing the PC.");await issue(c,left);c.plan=plan}else await issue(c,plan)}return put(b.id,c)}
+async function put(id,c){id=id||"c"+crypto.randomUUID().replace(/-/g,"");await row(id).set(plain(c));const n=shape(id,plain(c));all=[n,...all.filter(x=>x.id!==id)].sort(order);draw();return n}
+const order=(a,b)=>(b.created||0)-(a.created||0);
+async function renewClient(b){const o=find(b.id);if(!o)throw Error("This client no longer exists.");const c=plain(o);await issue(c,num0(b.plan),true);if(b.paid.trim())c.paid=b.paid.trim();return put(b.id,c)}
+// ---- Local storage adapter (replaces the Claude database; same shapes, one device) ----
+function makeDB(){const K=p=>"adm::"+p;
+ return{doc:path=>({async set(d){localStorage.setItem(K(path),JSON.stringify(d));if(path.endsWith("/signer"))box=d},async delete(){localStorage.removeItem(K(path))}}),
+  collection:path=>({onSnapshot(cb){const pre=K(path)+"/",docs=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre)){const id=k.slice(pre.length);if(!id.includes("/"))docs.push({id,data:()=>JSON.parse(localStorage.getItem(k))})}}cb({docs})}})}}
+function lsRead(path){const v=localStorage.getItem("adm::"+path);return v?JSON.parse(v):null}
+// ---- Login ----
+function gate(again){seed=null;clearTimeout(idle);const first=!box||again;document.querySelectorAll("dialog[open]").forEach(d=>d.close());$("app").hidden=true;$("login").hidden=false;$("pwbox").hidden=false;$("setup").hidden=$("again").hidden=!first;$("kfile").required=$("pw2").required=first;$("pw").value=$("pw2").value=$("kfile").value="";$("forgot").hidden=!box;$("forgot").textContent=first?"Back":"Forgot password";gate.first=first;$("lerr").textContent="";
+ $("lsay").textContent=first?"This is a one-time setup on this device. Choose the signing.key and create a password of 8 characters or more. The key is encrypted before it is saved.":"Enter your password to see your clients.";$("lgo").textContent=first?"Save and open":"Open";$("pw").autocomplete=first?"new-password":"current-password"}
+$("login").querySelector("form").onsubmit=async e=>{e.preventDefault();if($("lgo").disabled)return;$("lgo").disabled=true;$("lerr").textContent="";const pass=$("pw").value;try{if(gate.first){if(pass.length<8)throw Error("Use a password of 8 characters or more.");if(pass!==$("pw2").value)throw Error("Passwords do not match.");const t=(await $("kfile").files[0].text()).trim();if(!/^[0-9a-f]{64}$/i.test(t)||hex(await publicOf(unhex(t)))!==PUBLIC)throw Error("That is not the AdStudio signing.key. It is in the private folder.");const d=await lockUp(unhex(t),pass);await box_().set(d);box=d;seed=unhex(t)}else seed=await openUp(box,pass);$("pw").value=$("pw2").value=$("kfile").value="";$("login").hidden=true;$("app").hidden=false;stay();draw()}catch(x){$("lerr").textContent=why(x)}$("lgo").disabled=false};
+$("forgot").onclick=()=>gate(!gate.first);$("out").onclick=()=>gate();$("help").onclick=()=>$("guide").showModal();$("gcopy").onclick=()=>copy(INSTALLMSG,"Install message copied");
+function stay(){clearTimeout(idle);if(seed)idle=setTimeout(()=>gate(),30*6e4)}addEventListener("pointerdown",stay);addEventListener("keydown",stay);
+$("list2").onclick=()=>copy([["Client","Contact","PC code","Status","Expiry","Payment","Note"],...all.map(c=>[c.name,c.contact,c.pc,LABEL[c.status],c.expires?day(c.expires):"",c.paid,c.note])].map(r=>r.map(x=>String(x||"").replace(/\s+/g," ").replace(/^([=+\-@])/,"'$1")).join("\t")).join("\n"),"List copied. Paste it into Google Sheets.");
+// ---- Backup / Restore (move clients + encrypted key between devices) ----
+$("backup").onclick=()=>{const data={app:"adstudio-admin",v:1,at:new Date().toISOString(),signer:lsRead(`data/users/${me}/signer`),clients:{}};const pre="adm::"+`data/users/${me}/lists/clients/`;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre))data.clients[k.slice(pre.length)]=JSON.parse(localStorage.getItem(k))}const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="adstudio-admin-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);toast("Backup downloaded. Keep it private.")};
+$("restore").onclick=()=>$("rfile").click();
+$("rfile").onchange=async e=>{const f=e.target.files[0];if(f){try{const d=JSON.parse(await f.text());if(d.app!=="adstudio-admin")throw 0;if(d.signer)localStorage.setItem("adm::"+`data/users/${me}/signer`,JSON.stringify(d.signer));if(d.clients)for(const[id,c]of Object.entries(d.clients))localStorage.setItem("adm::"+`data/users/${me}/lists/clients/`+id,JSON.stringify(c));toast("Backup restored. Reloading\u2026");setTimeout(()=>location.reload(),900)}catch(x){toast("That is not an AdStudio backup file.")}}$("rfile").value=""};
+function when(c){return c.status==="waiting"?(c.plan?c.plan+" days once activated":"Lifetime once activated"):c.status==="lifetime"?"No expiry":c.left<=0?"Expired on "+day(c.expires):"Until "+day(c.expires)+" ("+c.left+" days left)"}
+function draw(){const n={};all.forEach(c=>n[c.status]=(n[c.status]||0)+1);$("tabs").replaceChildren(...["","active","soon","expired","lifetime","waiting"].map(k=>{const b=el("button","",k?LABEL[k]:"All");b.append(" ",el("b","",k?n[k]||0:all.length));b.setAttribute("aria-pressed",tab===k);b.onclick=()=>{tab=k;draw()};return b}));
+ const q=$("q").value.trim().toLowerCase(),rows=all.filter(c=>(!tab||c.status===tab)&&(!q||(c.name+" "+c.contact+" "+c.pc).toLowerCase().includes(q)));
+ if(!rows.length){const e=el("div","empty");e.append(el("h2","",all.length?"No matches":"No clients yet"),el("p","",all.length?"Change your search or filter.":"Click New client. The license key appears as soon as there is a PC code."));return $("list").replaceChildren(e)}
+ $("list").replaceChildren(...rows.map((c,i)=>{const d=el("article","c");d.style.animationDelay=Math.min(i*40,320)+"ms";const a=el("div"),b=el("div"),x=el("div","acts"),btn=(t,f,k)=>{const e=el("button",k||"",t);e.onclick=f;x.append(e)};a.append(el("h2","",c.name),el("p","",[c.contact,c.pc].filter(Boolean).join(" · ")||"No contact"));b.append(el("p","st "+c.status,LABEL[c.status]),el("p","",when(c)));
+ if(c.status==="waiting")btn("Enter PC code",()=>form("edit",c),"go");else{if(c.status!=="lifetime")btn("Renew",()=>form("renew",c),c.status==="active"?"":"go");btn("Copy key",()=>copy(c.key,"Copied "+c.name+"\u2019s key"))}btn("Open",()=>view(c.id));d.append(a,b,x);return d}))}
+$("q").oninput=draw;$("add").onclick=()=>form("add");
+const PLANS=[["30","30 days"],["7","7 days (trial)"],["90","90 days"],["365","1 year"],["0","Lifetime"],["x","Custom"]];PLANS.forEach(([v,t])=>$("plan").append(new Option(t,v)));$("plan").onchange=()=>{$("custom").hidden=$("plan").value!=="x";if(!$("custom").hidden)$("custom").focus()};
+function form(m,c){mode=m;cur=c?c.id:null;$("eerr").textContent="";$("etitle").textContent=m==="add"?"New client":m==="renew"?"Renew "+c.name:"Edit "+c.name;$("ego").textContent=m==="renew"?"Renew and create key":"Save";for(const k of["name","contact","pc","paid","note"]){$(k).value=c&&m!=="renew"?c[k]:"";const hide=m==="renew"&&k!=="paid";$(k).hidden=hide;document.querySelector(`label[for=${k}]`).hidden=hide}$("name").required=m!=="renew";$("planbox").hidden=m==="edit";$("plan").value="30";$("custom").value="";$("custom").hidden=true;$("edit").showModal();$(m==="renew"?"plan":m==="edit"&&!c.pc?"pc":"name").focus()}
+$("edit").querySelector("form").onsubmit=async e=>{e.preventDefault();if($("ego").disabled)return;$("ego").disabled=true;$("eerr").textContent="";const b={id:cur,paid:$("paid").value,plan:$("plan").value==="x"?$("custom").value:$("plan").value};if(mode!=="renew")for(const k of["name","contact","pc","note"])b[k]=$(k).value;const had=cur&&find(cur).key;try{const c=mode==="renew"?await renewClient(b):await saveClient(b);$("edit").close();if(c.key&&c.key!==had){view(c.id);toast("License key ready")}else toast("Saved")}catch(x){$("eerr").textContent=why(x)}$("ego").disabled=false};
+function msg(c){return c.status==="expired"?`Hi ${c.name}! Your AdStudio access expired on ${day(c.expires)}. Would you like to renew? Your projects are still saved.`:`Hi ${c.name}! Here is your AdStudio license key. Copy the whole key, paste it into AdStudio, then click Activate:\n\n${c.key}\n\nThis key is for your PC only. ${c.expires?"It works until "+day(c.expires)+".":"You have lifetime access."}`}
+function view(id){const c=find(id);cur=id;reset();$("verr").textContent="";$("vname").textContent=c.name;$("vinfo").textContent=[LABEL[c.status],when(c),c.contact,c.pc,c.paid&&"Payment: "+c.paid,c.note].filter(Boolean).join(" · ");$("key").value=c.key||"No key yet. Enter the PC code first.";$("ckey").disabled=$("cmsg").disabled=!c.key;$("hist").replaceChildren(...c.history.map(h=>el("li","",new Date(h.at*1e3).toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"})+": "+h.what)));if(!$("view").open)$("view").showModal()}
+function reset(){sure=0;$("vdel").textContent="Delete"}
+$("ckey").onclick=()=>copy(find(cur).key,"Key copied");$("cmsg").onclick=()=>copy(msg(find(cur)),"Message copied");$("vedit").onclick=()=>{const c=find(cur);$("view").close();form("edit",c)};
+$("vdel").onclick=async()=>{if(!sure){sure=1;$("vdel").textContent="Yes, delete";$("verr").textContent="They are removed from the list, but their key still works until expiry.";return}try{await row(cur).delete();all=all.filter(c=>c.id!==cur);draw();$("view").close();toast("Deleted")}catch(e){$("verr").textContent=why(e)}};
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+// ---- Start (local) ----
+function start(){me="local";db=makeDB();box=lsRead(`data/users/${me}/signer`);ready=true;db.collection(`data/users/${me}/lists/clients`).onSnapshot(s=>{all=s.docs.map(d=>shape(d.id,d.data())).sort(order);if(seed)draw()});gate()}
+start();
+}</script></body></html>
