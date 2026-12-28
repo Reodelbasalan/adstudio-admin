@@ -87,7 +87,8 @@ code{font:600 15px Consolas,monospace;color:var(--ink)}
 <label for="dlink">Link to send the client <small>(installer + tutorial + PDF)</small></label>
 <input id="dlink" readonly value="https://drive.google.com/drive/folders/1QejuxNe5akBDf86qsNX9Jg5oQ7MmZC03" onclick="this.select()">
 <div class="row"><button id="clink">Copy installer link</button><button class="go" id="gcopy">Copy install message</button></div>
-<a class="vidlink" href="https://drive.google.com/drive/folders/1QejuxNe5akBDf86qsNX9Jg5oQ7MmZC03" target="_blank" rel="noopener">▶ &nbsp;Panoorin ang install tutorial (Google Drive)</a>
+<label style="margin-top:12px">Install tutorial <small>(naka-host dito &mdash; may kopya ka na)</small></label>
+<video class="vid" controls preload="metadata" playsinline src="AdStudio-Paano-Gamitin.mp4" style="width:100%;border-radius:12px;background:#000;margin-top:6px"></video>
 <ol style="padding-left:20px;margin:16px 0;color:var(--dim);line-height:1.7">
 <li>Send the client the installer and this tutorial video.</li>
 <li>They double-click <b>AdStudio-Setup.exe</b> and click Install. On the blue “Windows protected your PC” box: More info → Run anyway.</li>
@@ -101,9 +102,9 @@ code{font:600 15px Consolas,monospace;color:var(--ink)}
 <ol style="padding-left:20px;margin:14px 0 4px;color:var(--dim);line-height:1.7">
 <li><b style="color:var(--ink)">Install.</b> They run <b>AdStudio-Setup.exe</b> and click Install.</li>
 <li><b style="color:var(--ink)">A desktop icon appears.</b> An <b>AdStudio</b> shortcut is added to their desktop.</li>
-<li><b style="color:var(--ink)">They open it.</b> AdStudio starts and opens its editor in their browser by itself (at <code>127.0.0.1</code> &mdash; it runs on their own PC, so their videos are never uploaded).</li>
+<li><b style="color:var(--ink)">They open it.</b> AdStudio starts in its own app window by itself (served locally at <code>127.0.0.1</code> &mdash; it runs on their own PC, so their videos are never uploaded).</li>
 <li><b style="color:var(--ink)">They activate.</b> They paste the license key you send and click <b>Activate</b>. The key is one&#8209;time and locked to that PC.</li>
-<li><b style="color:var(--ink)">They connect their own Claude.</b> They double&#8209;click <b>Connect my Claude</b> in the AdStudio folder, then reopen Claude Desktop. This links AdStudio to <em>their own</em> Claude subscription through a local connector (MCP) &mdash; no extra key, and nothing leaves their computer.</li>
+<li><b style="color:var(--ink)">They connect their own Claude.</b> They double&#8209;click the <b>Connect my Claude</b> icon on their desktop, then fully quit Claude Desktop from the system tray and reopen it. This links AdStudio to <em>their own</em> Claude subscription through a local connector (MCP) &mdash; no extra key, and nothing leaves their computer.</li>
 <li><b style="color:var(--ink)">They tell Claude the edits.</b> In Claude they just chat, e.g. <em>&ldquo;Edit my open AdStudio video: cut the dead air, add captions and a hook title.&rdquo;</em> Claude reads the timeline and makes the edits live in the editor.</li>
 </ol>
 <p style="background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);border-radius:12px;padding:11px 13px;margin-top:14px;color:var(--dim)"><b style="color:var(--gold)">No Claude subscription?</b> AdStudio also includes a built&#8209;in AI editor (Ollama) that runs fully offline and free on their own PC, as a fallback &mdash; so they can start editing right after activating.</p>
