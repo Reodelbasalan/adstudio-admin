@@ -91,7 +91,7 @@ code{font:600 15px Consolas,monospace;color:var(--ink)}
 <video class="vid" controls preload="metadata" playsinline src="AdStudio-Paano-Gamitin.mp4" style="width:100%;border-radius:12px;background:#000;margin-top:6px"></video>
 <ol style="padding-left:20px;margin:16px 0;color:var(--dim);line-height:1.7">
 <li>Send the client the installer and this tutorial video.</li>
-<li>They double-click <b>AdStudio-Setup.exe</b> and click Install. On the blue “Windows protected your PC” box: More info → Run anyway.</li>
+<li>They extract <b>AdStudio.zip</b> into a folder, then double-click <b>Start-AdStudio.bat</b>. AdStudio opens in the browser &mdash; no install, no “.exe”, nothing to click through.</li>
 <li>They open AdStudio and copy their <b>PC code</b>, then send it to you.</li>
 <li>In <b>New client</b> here, enter the PC code and access length to create a license key.</li>
 <li>Click <b>Copy client message</b> and send the key. They paste it into AdStudio and click Activate.</li>
@@ -100,11 +100,11 @@ code{font:600 15px Consolas,monospace;color:var(--ink)}
 <h2 style="font-size:19px;margin-top:18px">How it works</h2>
 <p style="margin-top:6px">What the client experiences, from installing to editing by chat.</p>
 <ol style="padding-left:20px;margin:14px 0 4px;color:var(--dim);line-height:1.7">
-<li><b style="color:var(--ink)">Install.</b> They run <b>AdStudio-Setup.exe</b> and click Install.</li>
-<li><b style="color:var(--ink)">A desktop icon appears.</b> An <b>AdStudio</b> shortcut is added to their desktop.</li>
+<li><b style="color:var(--ink)">Open.</b> They extract <b>AdStudio.zip</b> and double-click <b>Start-AdStudio.bat</b> &mdash; no install, no “.exe”.</li>
+<li><b style="color:var(--ink)">Everything is built in.</b> Python and FFmpeg come inside the zip &mdash; nothing else to install.</li>
 <li><b style="color:var(--ink)">They open it.</b> AdStudio starts in its own app window by itself (served locally at <code>127.0.0.1</code> &mdash; it runs on their own PC, so their videos are never uploaded).</li>
 <li><b style="color:var(--ink)">They activate.</b> They paste the license key you send and click <b>Activate</b>. The key is one&#8209;time and locked to that PC.</li>
-<li><b style="color:var(--ink)">They connect their own Claude.</b> They double&#8209;click the <b>Connect my Claude</b> icon on their desktop, then fully quit Claude Desktop from the system tray and reopen it. This links AdStudio to <em>their own</em> Claude subscription through a local connector (MCP) &mdash; no extra key, and nothing leaves their computer.</li>
+<li><b style="color:var(--ink)">They connect their own Claude.</b> They double&#8209;click <b>Connect my Claude.cmd</b> in the AdStudio folder, then fully quit Claude Desktop from the system tray and reopen it. This links AdStudio to <em>their own</em> Claude subscription through a local connector (MCP) &mdash; no extra key, and nothing leaves their computer.</li>
 <li><b style="color:var(--ink)">They tell Claude the edits.</b> In Claude they just chat, e.g. <em>&ldquo;Edit my open AdStudio video: cut the dead air, add captions and a hook title.&rdquo;</em> Claude reads the timeline and makes the edits live in the editor.</li>
 </ol>
 <p style="background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);border-radius:12px;padding:11px 13px;margin-top:14px;color:var(--dim)"><b style="color:var(--gold)">No Claude subscription?</b> AdStudio also includes a built&#8209;in AI editor (Ollama) that runs fully offline and free on their own PC, as a fallback &mdash; so they can start editing right after activating.</p>
@@ -123,7 +123,7 @@ code{font:600 15px Consolas,monospace;color:var(--ink)}
 <script>{
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DRIVE="https://drive.google.com/drive/folders/1QejuxNe5akBDf86qsNX9Jg5oQ7MmZC03";
-const INSTALLMSG="Hi! Here is how to set up AdStudio:\n\n1) Download the installer here: "+DRIVE+"\n2) Double-click AdStudio-Setup.exe and click Install. If you see a blue \"Windows protected your PC\" box, click More info, then Run anyway.\n3) Open AdStudio, copy your PC code, and send it to me.\n4) I will send you a license key. Paste it into AdStudio and click Activate. Done!\n\nThe tutorial video and a step-by-step guide are in the same folder.";
+const INSTALLMSG="Hi! Here is how to set up AdStudio:\n\n1) Download AdStudio.zip here: "+DRIVE+"\n2) Right-click AdStudio.zip and Extract All into a simple folder like C:\\AdStudio.\n3) Open that folder and double-click Start-AdStudio.bat. AdStudio opens in your browser. Everything is built in - nothing to install.\n4) Copy your PC code and send it to me.\n5) I will send you a license key. Paste it into AdStudio and click Activate. Done!\n\nSee SIMULA DITO.txt, the tutorial video and the guide in the same folder.";
 const LABEL={active:"Active",soon:"Expiring soon",expired:"Expired",lifetime:"Lifetime",waiting:"Waiting for PC code"};
 let all=[],tab="",cur=null,mode="",sure=0;
 const day=d=>new Date(d*864e5).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
