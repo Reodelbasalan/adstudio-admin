@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 56" role="img" aria-label="AdStudio">
+  <defs>
+    <linearGradient id="asBg3" x1="28" y1="4" x2="28" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26262d"/>
+      <stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+    <linearGradient id="asPl3" x1="22" y1="17" x2="40" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd75a"/>
+      <stop offset="1" stop-color="#f2a100"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="48" height="48" rx="14.5" fill="url(#asBg3)" stroke="#f4b33d" stroke-opacity=".4"/>
+  <path d="M22.5 17.5 39.5 28 22.5 38.5 Z" fill="url(#asPl3)" stroke="url(#asPl3)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="66" y="37" font-family="'Unbounded','Manrope','Segoe UI',Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="-0.6">
+    <tspan fill="#f5f5f7">Ad</tspan><tspan fill="#f4b33d">Studio</tspan>
+  </text>
+</svg>
