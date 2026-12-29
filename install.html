@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdStudio — Setup Guide para sa Client</title>
+<meta name="description" content="Paano i-download, i-install, i-activate at i-connect kay Claude ang AdStudio. 4 na hakbang lang.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c10;--panel:#16181f;--panel2:#1b1e28;--ink:#f5f5f7;--soft:#b9bcc8;--line:#2b2e39;--amber:#ffb938;--amber2:#ffc85e;--dark:#15120a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+.w{max-width:860px;margin:auto;padding:0 18px}
+section{padding:46px 0}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.12}
+h2{font-size:clamp(21px,3.6vw,30px);line-height:1.2;margin-bottom:12px}
+h3{font-size:19px;font-weight:800;line-height:1.35}
+p{max-width:64ch}.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:14px 28px;border-radius:13px;background:var(--amber);color:var(--dark);font-weight:800;text-decoration:none;font-size:18px}
+.btn:hover{background:var(--amber2)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:48px;font-size:16px}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Unbounded,sans-serif}.logo b{color:var(--amber);font-weight:700}
+.mk{width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,#23232a,#0c0c0e);border:1px solid rgba(244,179,61,.4);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mk svg{width:15px;height:15px}
+.hero{padding:30px 0 18px;text-align:center}
+.hero p{margin:14px auto 22px;font-size:clamp(16px,2vw,19px)}
+.hero .btn{box-shadow:0 10px 30px -10px rgba(255,185,56,.5)}
+.hero small{display:block;margin-top:14px}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--amber);font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px;margin-bottom:16px}
+.steps{display:grid;gap:16px;margin-top:8px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;position:relative}
+.step .n{font:700 15px Unbounded,sans-serif;color:var(--dark);background:var(--amber);width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{margin-bottom:6px}
+.step ul{list-style:none;padding:0;margin:10px 0 0}
+.step li{padding-left:22px;position:relative;margin:7px 0;color:var(--soft)}
+.step li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+code{background:#000;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:14px;color:var(--amber2);font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.note{background:color-mix(in srgb,var(--amber) 10%,transparent);border:1px solid color-mix(in srgb,var(--amber) 32%,transparent);border-radius:12px;padding:13px 15px;margin-top:14px;color:var(--soft);font-size:15px}
+.note b{color:var(--amber)}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;margin-top:18px}
+.shot video{width:100%;height:auto;aspect-ratio:16/9}
+.panel{background:var(--panel)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;padding:16px 34px 16px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:24px;color:var(--amber)}details[open] summary::after{content:"\2013"}
+details p{padding:0 0 17px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--soft);text-align:center}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logo"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#f7bf24"/></svg></span><span>Ad<b>Studio</b></span></div><a class="btn ghost" href="#download">Download</a></div></header>
+<main>
+
+<section class="hero"><div class="w">
+ <span class="pill">CLIENT SETUP GUIDE</span>
+ <h1>Welcome sa AdStudio!</h1>
+ <p class="soft">Ang sarili mong AI video editor na tumatakbo sa PC mo at kaya mong utusan si Claude. I-setup sa <b>4 na hakbang</b> lang — walang totoong install, walang <code>.exe</code> na mabo-block.</p>
+ <a class="btn" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>I-download ang AdStudio</a>
+ <small>Para sa Windows 10 at 11. Lokal lang sa PC mo — walang ina-upload. 🔒</small>
+</div></section>
+
+<section id="download" class="panel"><div class="w">
+ <h2>Mga hakbang</h2>
+ <p class="soft">Sundan mo lang ang 1 → 4. Mga ilang minuto lang.</p>
+ <div class="steps">
+
+  <div class="step"><div class="n">1</div>
+   <h3>I-download</h3>
+   <p class="soft">Buksan ang folder at i-download ang <b>AdStudio.zip</b>:</p>
+   <p style="margin-top:12px"><a class="btn" href="https://drive.google.com/drive/folders/1QejuxNe5akBDf86qsNX9Jg5oQ7MmZC03" target="_blank" rel="noopener">Buksan ang download folder →</a></p>
+   <div class="note">Nandito rin ang <b>tutorial video</b> at ang <b>SIMULA DITO.txt</b> na gabay.</div>
+  </div>
+
+  <div class="step"><div class="n">2</div>
+   <h3>I-install (extract lang)</h3>
+   <ul>
+    <li>I-right-click ang <b>AdStudio.zip</b> → <b>Extract All</b> sa simpleng folder tulad ng <code>C:\AdStudio</code> (walang space).</li>
+    <li>Buksan ang folder, i-double-click ang <b>Start-AdStudio.bat</b>.</li>
+    <li>Bubukas ang AdStudio sa browser mo. Kasama na lahat — walang i-install.</li>
+   </ul>
+   <div class="note"><b>Bakit ZIP?</b> Para hindi ma-block ng Windows Smart App Control. Ligtas at kumpleto pa rin ang app sa loob.</div>
+  </div>
+
+  <div class="step"><div class="n">3</div>
+   <h3>I-activate</h3>
+   <ul>
+    <li>Pagbukas, may makikita kang <b>PC code</b> (hal. <code>ABCD-EFGH-2345</code>).</li>
+    <li><b>Kopyahin at ipadala</b> ito sa seller.</li>
+    <li>Bibigyan ka ng <b>license key</b> (<code>ADSTUDIO.xxxx</code>). I-paste sa AdStudio → <b>Activate</b> → unlock na!</li>
+   </ul>
+  </div>
+
+  <div class="step"><div class="n">4</div>
+   <h3>I-connect kay Claude</h3>
+   <ul>
+    <li>Sa AdStudio folder, i-double-click ang <b>Connect my Claude.cmd</b>.</li>
+    <li>Hintayin ang “Done” sa maliit na itim na window, isara.</li>
+    <li><b>I-quit nang buo</b> ang Claude Desktop (system tray → Quit), tapos buksan ulit.</li>
+    <li>Sa Claude Desktop ka na mag-chat para mag-edit!</li>
+   </ul>
+   <div class="note">Walang Claude subscription? May built-in na libre at offline na AI editor (Ollama) bilang fallback — makaka-edit ka pa rin.</div>
+  </div>
+
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2>Panoorin ang tutorial</h2>
+ <p class="soft">Mabilis na walkthrough ng AdStudio editor.</p>
+ <div class="shot"><video controls playsinline preload="none" src="AdStudio-Paano-Gamitin.mp4" aria-label="AdStudio tutorial video"></video></div>
+</div></section>
+
+<section class="panel"><div class="w">
+ <h2>Gawing “app” (optional)</h2>
+ <p class="soft">Para bumukas ang AdStudio sa sariling window na parang tunay na app, may icon pa:</p>
+ <ul style="list-style:none;padding:0;margin-top:14px">
+  <li style="padding:9px 0;border-top:1px solid var(--line)"><b>Microsoft Edge:</b> sa AdStudio tab, i-click ang <b>⋮</b> (taas-kanan) → <b>Apps</b> → <b>“Install this site as an app”</b> → Install.</li>
+  <li style="padding:9px 0;border-top:1px solid var(--line)"><b>Google Chrome:</b> <b>⋮</b> → <b>Cast, save, and share</b> → <b>Create shortcut</b> → i-tick ang <b>“Open as window”</b>.</li>
+ </ul>
+ <p class="soft" style="margin-top:12px">Magkakaroon ka ng AdStudio icon sa Desktop — i-double-click para bumukas na parang standalone app.</p>
+</div></section>
+
+<section><div class="w">
+ <h2>Mga madalas itanong</h2>
+ <details><summary>Kailangan ko bang mag-install ng Python o iba pa?</summary><p>Hindi. Kasama na ang lahat (Python + FFmpeg) sa loob ng zip. Extract → double-click → bukas na.</p></details>
+ <details><summary>May babala ba ang Windows?</summary><p>Wala. ZIP ito (walang .exe), kaya hindi ito nabo-block ng Windows Smart App Control. Ligtas at kumpleto.</p></details>
+ <details><summary>Ligtas ba ang videos ko?</summary><p>Oo. Tumatakbo ang AdStudio sa PC mo mismo (127.0.0.1). Hindi ina-upload ang mga video mo kahit saan.</p></details>
+ <details><summary>Paano ko ma-check kung connected na kay Claude?</summary><p>Sa bagong Claude chat, i-paste: “Naka-connect na ba ang AdStudio sa’yo? Pakilista ang mga AdStudio tools na nakikita mo.” Kung nag-list si Claude ng AdStudio tools, connected ka na.</p></details>
+ <details><summary>Pwede ba sa dalawang PC?</summary><p>Isang PC ang bawat license key. Kailangan ng bagong key para sa ibang PC — message mo lang ang seller.</p></details>
+</div></section>
+
+<section class="panel"><div class="w center">
+ <h2>Handa ka na?</h2>
+ <p class="soft" style="margin:0 auto 20px">I-download, i-extract, at simulan mo na ang unang edit mo.</p>
+ <a class="btn" href="#download">Bumalik sa mga hakbang ↑</a>
+</div></section>
+
+</main>
+<footer><div class="w">© <span id="yr"></span> AdStudio · AI video editor para sa Windows</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body></html>
